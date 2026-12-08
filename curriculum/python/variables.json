@@ -1,0 +1,27 @@
+{
+  "slug": "variables",
+  "title": "Variables",
+  "lessons": [
+    {
+      "title": "Variables",
+      "content": "Variables give names to values."
+    }
+  ],
+  "quests": [
+    {
+      "id": "variables-1",
+      "difficulty": "easy",
+      "prompt": "Return the given value.",
+      "starter_code": "def identity(value):\n    pass\n",
+      "hints": [
+        "Think about the value to return."
+      ],
+      "tests": [
+        {
+          "call": "identity(3)",
+          "expected": 3
+        }
+      ]
+    }
+  ]
+}
