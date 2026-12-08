@@ -4,7 +4,7 @@ A game where you learn programming by doing: lessons, runnable examples, and que
 
 ## Status
 
-Early stage. Currently planning and writing the first Python levels.
+M1 provides a first API with placeholder Python levels.
 
 ## Goals
 
@@ -21,7 +21,7 @@ Early stage. Currently planning and writing the first Python levels.
 
 ## Roadmap
 
-- [ ] M0: repo, Git workflow
+- [x] M0: repo, Git workflow
 - [ ] M1: first API (FastAPI)
 - [ ] M2: database (Postgres, SQLAlchemy)
 - [ ] M3: login and progress tracking
@@ -34,3 +34,28 @@ Early stage. Currently planning and writing the first Python levels.
 
 Mohammed Aarif, https://www.linkedin.com/in/aarif-m-mohammed
 
+## Run the M1 API
+
+Install Python 3.12, then run these commands from the repository root in PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r backend/requirements.txt
+Set-Location backend
+python -m uvicorn app.main:app --reload
+```
+
+Open http://127.0.0.1:8000/docs to explore the health check and level endpoints. The JSON files in `curriculum/python/` contain placeholder lessons and quests. The API caches them in memory, so restart the server after changing a file. Quest test cases stay on the server and are excluded from responses.
+
+## Test and lint
+
+With the virtual environment activated, run from the repository root:
+
+```powershell
+Set-Location backend
+python -m pytest
+python -m ruff check .
+```
+
+`httpx` is included in the requirements because FastAPI's test client uses it.
