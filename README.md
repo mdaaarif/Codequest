@@ -32,4 +32,5 @@ Early stage. Currently planning and writing the first Python levels.
 
 ## Author
 
-[Your name], [your GitHub or LinkedIn link]
+Mohammed Aarif, https://www.linkedin.com/in/aarif-m-mohammed
+
