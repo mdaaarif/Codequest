@@ -1,0 +1,27 @@
+{
+  "slug": "conditionals",
+  "title": "Conditionals",
+  "lessons": [
+    {
+      "title": "Conditionals",
+      "content": "Conditionals choose what to do based on a condition."
+    }
+  ],
+  "quests": [
+    {
+      "id": "conditionals-1",
+      "difficulty": "easy",
+      "prompt": "Return whether the number is positive.",
+      "starter_code": "def is_positive(number):\n    pass\n",
+      "hints": [
+        "Think about the value to return."
+      ],
+      "tests": [
+        {
+          "call": "is_positive(2)",
+          "expected": true
+        }
+      ]
+    }
+  ]
+}
