@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Code Quest: Python</title>
+<style>
+:root{--bg:#fdf6ec;--card:#fff;--tx:#2b2118;--mu:#7a6a5a;--ac:#e8590c;--ok:#2f9e44;--bad:#e03131;--bd:#ecdcc8;--code:#fff8ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1612;--card:#272019;--tx:#f5ebdd;--mu:#b5a38e;--bd:#3b3025;--code:#14100c}}
+:root[data-theme="dark"]{--bg:#1b1612;--card:#272019;--tx:#f5ebdd;--mu:#b5a38e;--bd:#3b3025;--code:#14100c}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,sans-serif;padding:14px;max-width:640px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.top b{font-size:20px}.xp{background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:4px 12px;font-weight:600}
+.bar{height:10px;background:var(--bd);border-radius:9px;overflow:hidden;margin:6px 0 16px}.bar i{display:block;height:100%;background:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px}
+.lv{display:flex;gap:12px;align-items:center;cursor:pointer}.lv.lock{opacity:.5;cursor:default}
+.lv .e{font-size:30px}.lv small{color:var(--mu)}
+button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:10px 16px;background:var(--ac);color:#fff;cursor:pointer}
+button.g{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.pips{display:flex;gap:6px;margin:10px 0}.pip{flex:1;text-align:center;padding:6px 0;border-radius:10px;border:1px solid var(--bd);background:var(--card);font-size:13px;cursor:pointer}
+.pip.on{border-color:var(--ac);outline:2px solid var(--ac)}.pip.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+textarea{width:100%;height:170px;font:14px/1.4 ui-monospace,Menlo,monospace;background:var(--code);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:10px;resize:vertical}
+pre{background:var(--code);border:1px solid var(--bd);border-radius:12px;padding:10px;margin:8px 0;white-space:pre-wrap;font-size:13px;overflow-x:auto}
+.ok{color:var(--ok)}.no{color:var(--bad)}code{background:var(--code);padding:1px 5px;border-radius:6px}
+.tag{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--ac)}
+</style></head><body>
+<div id="app"></div>
+<script>
+const SRC=["https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/","https://cdnjs.cloudflare.com/ajax/libs/skulpt/1.2.0/"];
+const ERR='<pre class="no">⚠️ The Python engine failed to load. Check your connection and refresh the page.</pre>';
+function ld(u){return new Promise(r=>{const s=document.createElement("script");s.src=u;s.onload=()=>r(1);s.onerror=()=>r(0);document.head.appendChild(s)})}
+const skReady=(async()=>{for(const b of SRC){if(await ld(b+"skulpt.min.js")&&await ld(b+"skulpt-stdlib.js")&&window.Sk&&Sk.builtinFiles)return 1}return 0})();
+const L=[
+{n:"Variables & Types",e:"🍵",l:"A <b>variable</b> is a labelled chai cup: <code>price = 10</code>. Python has types like <code>int</code> (3), <code>float</code> (2.5), <code>str</code> (\"hi\") and <code>bool</code> (True). Use <code>int()</code>, <code>float()</code>, <code>str()</code> to convert. Functions use <code>return</code> to hand back a result.<br><br><b>✍️ How to write it:</b> every quest is a <b>function</b>. The first line is given; you replace <code>pass</code> with your own lines, indented 4 spaces:<pre>def double(x):      # def name(inputs):\n    return x * 2    # return = the answer</pre>Worked example, a tea bill with tax:<pre>def bill(price):\n    tax = price * 0.1\n    return price + tax</pre>Join text with <code>+</code>, like <code>\"Hi, \" + name</code>. Anything you <code>print()</code> shows up under the test results.",
+p:[
+{d:"easy",q:"Chai costs ₹price per cup. Return the bill for cups cups.",f:"chai_total",s:"def chai_total(cups, price):\n    pass\n",t:[["chai_total(3,10)","30"],["chai_total(0,15)","0"]]},
+{d:"easy",q:"Greet a customer: greet('Ravi') returns 'Hello, Ravi!'",f:"greet",s:"def greet(name):\n    pass\n",t:[["greet('Ravi')","'Hello, Ravi!'"],["greet('Chai')","'Hello, Chai!'"]]},
+{d:"easy",q:"Two cups got mixed up! Return a and b swapped as (b, a).",f:"swap",s:"def swap(a, b):\n    pass\n",t:[["swap(1,2)","(2, 1)"],["swap('x','y')","('y', 'x')"]]},
+{d:"med",q:"Prices arrive as text like '2' and '3.5'. Return their sum as a number.",f:"add_text",s:"def add_text(a, b):\n    pass\n",t:[["add_text('2','3.5')","5.5"],["add_text('10','10')","20.0"]]},
+{d:"med",q:"Return the type name of x as a string: 'int', 'str', 'float'... (hint: type(x).__name__)",f:"kind",s:"def kind(x):\n    pass\n",t:[["kind(5)","'int'"],["kind('a')","'str'"],["kind(2.5)","'float'"]]},
+{d:"hard",q:"The stall opened for m minutes. Return it as 'H:MM' (e.g. 135 gives '2:15', 65 gives '1:05'). Hint: divmod.",f:"hm",s:"def hm(m):\n    pass\n",t:[["hm(135)","'2:15'"],["hm(65)","'1:05'"],["hm(600)","'10:00'"]]}]},
+{n:"Conditionals",e:"🚦",l:"Make decisions with <code>if / elif / else</code>. Conditions use <code>==, !=, &lt;, &gt;, &lt;=, &gt;=</code> and combine with <code>and</code>, <code>or</code>, <code>not</code>. The remainder operator <code>%</code> is great: <code>7 % 2</code> is 1.<br><br><b>✍️ How to write it:</b> end each condition with a colon and indent what runs under it. Python checks top to bottom and takes the first match:<pre>def label(age):\n    if age &lt; 13:\n        return 'kid'\n    elif age &lt; 20:\n        return 'teen'\n    else:\n        return 'adult'</pre>Watch out: <code>==</code> compares, <code>=</code> assigns. Combine checks like <code>if n % 3 == 0 and n % 5 == 0:</code>. Check the most specific case first!",
+p:[
+{d:"easy",q:"Return True if n is even, else False.",f:"is_even",s:"def is_even(n):\n    pass\n",t:[["is_even(4)","True"],["is_even(7)","False"]]},
+{d:"easy",q:"Return 'positive', 'negative' or 'zero'.",f:"sign",s:"def sign(n):\n    pass\n",t:[["sign(5)","'positive'"],["sign(-2)","'negative'"],["sign(0)","'zero'"]]},
+{d:"easy",q:"The club only lets in age 18 or older. Return True/False.",f:"can_enter",s:"def can_enter(age):\n    pass\n",t:[["can_enter(18)","True"],["can_enter(17)","False"]]},
+{d:"med",q:"Score to grade: 90+ is 'A', 80+ 'B', 70+ 'C', else 'F'.",f:"grade",s:"def grade(score):\n    pass\n",t:[["grade(95)","'A'"],["grade(80)","'B'"],["grade(71)","'C'"],["grade(40)","'F'"]]},
+{d:"med",q:"FizzBuzz: 'FizzBuzz' if n divisible by 3 and 5, 'Fizz' if by 3, 'Buzz' if by 5, else return n.",f:"fizz",s:"def fizz(n):\n    pass\n",t:[["fizz(15)","'FizzBuzz'"],["fizz(9)","'Fizz'"],["fizz(10)","'Buzz'"],["fizz(7)","7"]]},
+{d:"hard",q:"Leap year: divisible by 4, except centuries, unless divisible by 400.",f:"leap",s:"def leap(y):\n    pass\n",t:[["leap(2024)","True"],["leap(1900)","False"],["leap(2000)","True"],["leap(2023)","False"]]}]},
+{n:"Loops",e:"🔁",l:"<code>for i in range(n)</code> repeats n times (0 to n-1). <code>for ch in text</code> walks through characters. <code>while cond:</code> repeats until the condition fails. Build results with an accumulator: <code>total = 0</code> then <code>total += i</code>.<br><br><b>✍️ How to write it:</b> start an accumulator, loop, update it, then <code>return</code> after the loop (not inside it!):<pre>def sum_evens(n):\n    total = 0\n    for i in range(1, n + 1):   # 1 to n\n        if i % 2 == 0:\n            total += i\n    return total</pre>Lists: <code>out = []</code> then <code>out.append(x)</code>. Strings: loop with <code>for ch in s:</code> and build with <code>result = ch + result</code>. <code>range(1, n + 1)</code> includes n; <code>range(n, 0, -1)</code> counts down.",
+p:[
+{d:"easy",q:"Return the sum of 1 to n.",f:"total",s:"def total(n):\n    pass\n",t:[["total(5)","15"],["total(1)","1"]]},
+{d:"easy",q:"Count the vowels (a,e,i,o,u) in lowercase text s.",f:"vowels",s:"def vowels(s):\n    pass\n",t:[["vowels('chai')","2"],["vowels('rhythm')","0"]]},
+{d:"easy",q:"Rocket launch! Return the list [n, n-1, ..., 1].",f:"countdown",s:"def countdown(n):\n    pass\n",t:[["countdown(3)","[3, 2, 1]"],["countdown(1)","[1]"]]},
+{d:"med",q:"Return n factorial (5! = 5*4*3*2*1). 0! is 1.",f:"fact",s:"def fact(n):\n    pass\n",t:[["fact(5)","120"],["fact(0)","1"],["fact(3)","6"]]},
+{d:"med",q:"Reverse a string using a loop (try not to use [::-1]).",f:"rev",s:"def rev(s):\n    pass\n",t:[["rev('chai')","'ihac'"],["rev('')","''"]]},
+{d:"hard",q:"Return True if n is prime, else False. (1 is not prime.)",f:"is_prime",s:"def is_prime(n):\n    pass\n",t:[["is_prime(1)","False"],["is_prime(2)","True"],["is_prime(15)","False"],["is_prime(97)","True"]]}]},
+{n:"Strings",e:"🧵",l:"",p:[
+{d:"easy",q:"Return the text in capitals with an exclamation mark at the end: shout('chai') gives 'CHAI!'",f:"shout",s:"def shout(s):\n    pass\n",t:[["shout('chai')","'CHAI!'"],["shout('hi')","'HI!'"]]},
+{d:"easy",q:"Return the first and last characters joined: first_last('chai') gives 'ci'.",f:"first_last",s:"def first_last(s):\n    pass\n",t:[["first_last('chai')","'ci'"],["first_last('a')","'aa'"]]},
+{d:"easy",q:"Remove spaces from both ends and make it lowercase.",f:"clean",s:"def clean(s):\n    pass\n",t:[["clean('  Hi ')","'hi'"],["clean('CHAI')","'chai'"]]},
+{d:"med",q:"Return the initials in capitals: initials('ravi kumar') gives 'RK'.",f:"initials",s:"def initials(name):\n    pass\n",t:[["initials('ravi kumar')","'RK'"],["initials('asha rao')","'AR'"]]},
+{d:"med",q:"Return True if the text reads the same backwards, ignoring upper/lower case.",f:"is_palindrome",s:"def is_palindrome(s):\n    pass\n",t:[["is_palindrome('Level')","True"],["is_palindrome('chai')","False"],["is_palindrome('')","True"]]},
+{d:"hard",q:"Compress repeated letters: compress('aaabcc') gives 'a3b1c2'.",f:"compress",s:"def compress(s):\n    pass\n",t:[["compress('aaabcc')","'a3b1c2'"],["compress('x')","'x1'"],["compress('')","''"]]}]},
+{n:"Lists",e:"📜",l:"",p:[
+{d:"easy",q:"Return the second item of the list.",f:"second",s:"def second(lst):\n    pass\n",t:[["second([5,2,9])","2"],["second(['a','b'])","'b'"]]},
+{d:"easy",q:"Return the average of a list of numbers.",f:"average",s:"def average(lst):\n    pass\n",t:[["average([2,4,6])","4.0"],["average([1,2])","1.5"]]},
+{d:"easy",q:"Return a new list with x added at the end.",f:"add_item",s:"def add_item(lst, x):\n    pass\n",t:[["add_item([1,2],3)","[1, 2, 3]"],["add_item([],'a')","['a']"]]},
+{d:"med",q:"Return only the even numbers, in the same order.",f:"evens",s:"def evens(lst):\n    pass\n",t:[["evens([1,2,3,4])","[2, 4]"],["evens([1,3])","[]"]]},
+{d:"med",q:"Return the second largest number (all numbers are different).",f:"second_largest",s:"def second_largest(lst):\n    pass\n",t:[["second_largest([4,9,2,7])","7"],["second_largest([1,2])","1"]]},
+{d:"hard",q:"Remove duplicates but keep the first time each item appears, in order.",f:"remove_dupes",s:"def remove_dupes(lst):\n    pass\n",t:[["remove_dupes([1,2,1,3,2])","[1, 2, 3]"],["remove_dupes(['a','a'])","['a']"],["remove_dupes([])","[]"]]}]},
+{n:"Dictionaries",e:"📚",l:"",p:[
+{d:"easy",q:"Return the 'level' value from a player dict.",f:"get_level",s:"def get_level(player):\n    pass\n",t:[['get_level({"name":"Asha","level":3})',"3"]]},
+{d:"easy",q:"Return True if the key is in the dict.",f:"has_key",s:"def has_key(d, k):\n    pass\n",t:[['has_key({"a":1},"a")',"True"],['has_key({"a":1},"b")',"False"]]},
+{d:"easy",q:"Return the value for the key, or 0 if the key is missing.",f:"get_or_zero",s:"def get_or_zero(d, k):\n    pass\n",t:[['get_or_zero({"a":5},"a")',"5"],['get_or_zero({"a":5},"z")',"0"]]},
+{d:"med",q:"The dict maps item names to quantities. Return the total quantity.",f:"inventory_total",s:"def inventory_total(inv):\n    pass\n",t:[['inventory_total({"sword":2,"shield":3})',"5"],["inventory_total({})","0"]]},
+{d:"med",q:"Given a list of player dicts (like API data), return the names of players with level 5 or more, sorted A to Z.",f:"names_by_level",s:"def names_by_level(players):\n    pass\n",t:[['names_by_level([{"name":"Asha","level":3},{"name":"Ravi","level":7},{"name":"Meena","level":5}])',"['Meena', 'Ravi']"]]},
+{d:"hard",q:"Find the most frequent word and return it as 'word:count', e.g. 'to:3'.",f:"word_freq",s:"def word_freq(text):\n    pass\n",t:[["word_freq('to be or not to be to')","'to:3'"],["word_freq('hi')","'hi:1'"]]}]},
+{n:"APIs & HTTP",e:"🌐",l:"",api:true,p:[
+{d:"easy",q:"The kingdom API is ready: get(path) returns a dict with 'status' and 'json'. Call get('/treasures') and return the name of the FIRST treasure.",f:"first_treasure",s:"def first_treasure():\n    res = get('/treasures')\n    pass\n",t:[["first_treasure()","'Gold Crown'"]]},
+{d:"easy",q:"Return True if the response succeeded (status 200), else False.",f:"is_ok",s:"def is_ok(res):\n    pass\n",t:[['is_ok({"status":200,"json":{}})',"True"],['is_ok({"status":404,"json":{}})',"False"]]},
+{d:"easy",q:"Get a player from '/players/{id}' (like '/players/1') and return their name.",f:"player_name",s:"def player_name(pid):\n    pass\n",t:[["player_name(1)","'Asha'"],["player_name(2)","'Ravi'"]]},
+{d:"med",q:"Add up the value of every treasure from '/treasures'.",f:"total_value",s:"def total_value():\n    pass\n",t:[["total_value()","1520"]]},
+{d:"med",q:"Return the name of treasure pid (path '/treasures/{id}'), or 'Not found' if the status is 404.",f:"safe_name",s:"def safe_name(pid):\n    pass\n",t:[["safe_name(3)","'Ruby'"],["safe_name(99)","'Not found'"]]},
+{d:"hard",q:"post(path, data) creates things. Call post('/treasures', data). On status 201 return 'Created #' plus the new id. Otherwise return 'Error: ' plus the message (it is in res['json']['error']).",f:"create_treasure",s:"def create_treasure(data):\n    pass\n",t:[['create_treasure({"name":"Pearl","value":300})',"'Created #4'"],['create_treasure({"value":5})',"'Error: name required'"]]}]}
+];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const LS=[
+[{t:"Variables: labelled cups",b:`A <b>variable</b> is a name that holds a value. <code>price = 10</code> means 'put 10 in a cup called price'. You can then use the name in maths. <code>print()</code> shows a result.`,c:`price = 10
+cups = 3
+print(price * cups)`,y:"change the numbers, add a <code>tip = 5</code> and print the total with the tip."},
+{t:"Types: what kind of value?",b:`Every value has a <b>type</b>: <code>int</code> (whole number), <code>float</code> (decimal), <code>str</code> (text in quotes), <code>bool</code> (True/False). Text and numbers behave differently! Convert with <code>int()</code>, <code>float()</code>, <code>str()</code>.`,c:`print(type(5))
+print(type(2.5))
+print(type('chai'))
+print('7' + '1')
+print(int('7') + 1)`,y:"predict what each line prints before you run it. Why is <code>'7' + '1'</code> not 8?"},
+{t:"Functions: reusable machines",b:`A <b>function</b> takes inputs, does work, and gives back an answer with <code>return</code>. Format: <code>def name(inputs):</code> then the body <b>indented 4 spaces</b>. Calling it: <code>name(21)</code>. Every quest is a function like this!`,c:`def double(x):
+    return x * 2
+
+print(double(21))`,y:"write a <code>triple(x)</code> function below <code>double</code> and print <code>triple(5)</code>."},
+{t:"Text tricks",b:`Join text with <code>+</code>. Text has handy methods like <code>.upper()</code> and <code>.lower()</code>. A function can take several inputs separated by commas.`,c:`def greet(name):
+    return 'Hello, ' + name + '!'
+
+print(greet('Ravi'))
+print(greet('Chai').upper())`,y:"make <code>greet2(first, last)</code> that returns 'Hello, first last!'"}],
+[{t:"Comparing & deciding with if",b:`Comparisons give True or False: <code>==</code> (equal), <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>. Careful: <code>=</code> stores, <code>==</code> compares. <code>if</code> runs its indented block only when the condition is True. Don't forget the colon!`,c:`age = 20
+print(age >= 18)
+if age >= 18:
+    print('Welcome in!')`,y:"set <code>age = 15</code>. What changes? Add an <code>else:</code> that prints 'Too young'."},
+{t:"elif & else: many paths",b:`Python checks top to bottom and takes the <b>first</b> match. <code>elif</code> adds more tests, <code>else</code> catches the rest. Put the most specific case first.`,c:`def label(age):
+    if age < 13:
+        return 'kid'
+    elif age < 20:
+        return 'teen'
+    else:
+        return 'adult'
+
+print(label(8), label(16), label(40))`,y:"add a 'senior' label for age 60 or more (it needs to go first or in an elif!)."},
+{t:"and, or, % tricks",b:`Combine tests with <code>and</code> (both) / <code>or</code> (either) / <code>not</code>. The remainder <code>%</code> is the secret weapon: <code>n % 2 == 0</code> means even, <code>n % 3 == 0</code> means divisible by 3.`,c:`n = 15
+print(n % 3 == 0 and n % 5 == 0)
+print(n % 2 == 0 or n > 10)
+print(7 % 2)`,y:"try <code>n = 9</code> and <code>n = 30</code>. Which prints change?"}],
+[{t:"for loops: repeat things",b:`<code>for i in range(5):</code> runs the indented block 5 times with i = 0,1,2,3,4. <code>range(1, 6)</code> gives 1 to 5 (the end is excluded!). You can also loop over text: <code>for ch in 'chai':</code>.`,c:`for i in range(1, 6):
+    print(i)
+for ch in 'chai':
+    print(ch)`,y:"print only the numbers 1 to 10 that are even (use <code>%</code> and <code>if</code> inside the loop)."},
+{t:"The accumulator pattern",b:`Most loop problems: start a variable <b>before</b> the loop, update it <b>inside</b>, and <code>return</code> <b>after</b> the loop (not inside, or it stops after round 1!). Lists work too: <code>out = []</code> then <code>out.append(x)</code>.`,c:`def sum_to(n):
+    total = 0
+    for i in range(1, n + 1):
+        total += i
+    return total
+
+print(sum_to(5))`,y:"change it so it multiplies instead (start at 1, use <code>*=</code>). That's factorial!"},
+{t:"while loops & counting down",b:`<code>while condition:</code> repeats until the condition turns False. Make sure something changes inside, or it loops forever! <code>range(n, 0, -1)</code> counts down.`,c:`n = 3
+while n > 0:
+    print(n)
+    n -= 1
+print('Liftoff!')
+print(list(range(3, 0, -1)))`,y:"make it count down from 5 and print 'Liftoff!' at the end."}],
+[{t:"Strings are sequences",b:`A string is a row of characters, numbered from <b>0</b>. <code>s[0]</code> is the first, <code>s[-1]</code> the last, <code>s[1:3]</code> a slice (start included, end excluded), and <code>len(s)</code> is the length.`,c:`s = 'chai'\nprint(s[0])\nprint(s[-1])\nprint(s[1:3])\nprint(len(s))`,y:"print the last two letters using a slice."},
+{t:"String methods",b:`Strings come with built-in tools: <code>.upper()</code>, <code>.lower()</code>, <code>.strip()</code> (trim spaces), <code>.replace(a, b)</code>, <code>.split(',')</code> (text to list), <code>'-'.join(list)</code> (list to text) and <code>in</code> to search. They return <b>new</b> text, they don't change the original.`,c:`s = '  Masala Chai  '\nprint(s.strip().lower())\nprint(s.replace('a', '@'))\nprint('chai' in s.lower())\nprint('a,b,c'.split(','))\nprint('-'.join(['x', 'y']))`,y:"turn 'one two three' into 'one-two-three'."},
+{t:"Building text with a loop",b:`Join text with <code>+</code>, but numbers must become text first: <code>str(3)</code>. Build a result by starting with <code>''</code> and adding to it inside a loop.`,c:`name = 'Ravi'\ncups = 3\nprint(name + ' ordered ' + str(cups) + ' cups')\nout = ''\nfor ch in 'abc':\n    out = out + ch + ch\nprint(out)`,y:"make it print each letter three times."}],
+[{t:"Lists hold many things",b:`A list is an ordered collection: <code>nums = [5, 2, 9]</code>. Index from 0, change items, add with <code>.append(x)</code>, count with <code>len()</code>. Lists <b>can be changed</b> after creating them.`,c:`nums = [5, 2, 9]\nprint(nums[0])\nnums.append(4)\nnums[1] = 7\nprint(nums)\nprint(len(nums))`,y:"remove the last item with <code>nums.pop()</code> and print the list."},
+{t:"Handy list tools",b:`<code>sum()</code>, <code>max()</code>, <code>min()</code>, <code>sorted()</code>, <code>x in lst</code>, slices like <code>lst[1:3]</code>, and looping with <code>for item in lst</code>.`,c:`nums = [5, 2, 9, 4]\nprint(sum(nums), max(nums), min(nums))\nprint(sorted(nums))\nprint(9 in nums)\nprint(nums[1:3])\nfor n in nums:\n    print(n * 10)`,y:"print the average of nums."},
+{t:"Filtering and transforming",b:`The classic pattern: loop, test, append to a new list. Python has a shortcut called a <b>list comprehension</b>: <code>[x * 2 for x in nums]</code> and with a filter <code>[x for x in nums if x &gt; 4]</code>.`,c:`nums = [5, 2, 9, 4]\nbig = []\nfor n in nums:\n    if n > 4:\n        big.append(n)\nprint(big)\nprint([x * 2 for x in nums])\nprint([x for x in nums if x > 4])`,y:"get only the even numbers using a comprehension."}],
+[{t:"Dictionaries: key and value",b:`A dict stores <b>key: value</b> pairs, like a real dictionary. <code>d = {'name': 'Asha', 'level': 3}</code>. Read with <code>d['name']</code>, add or change with <code>d['city'] = 'Vizag'</code>. Keys are looked up by name, not position.`,c:`d = {'name': 'Asha', 'level': 3}\nprint(d['name'])\nd['level'] = 4\nd['city'] = 'Vizag'\nprint(d['level'], d['city'])\nprint(sorted(d.keys()))`,y:"add a key 'xp' with value 50 and print it."},
+{t:"Reading safely and looping",b:`A missing key causes an error. Use <code>d.get(key, default)</code> for a safe read, and <code>key in d</code> to check. Loop with <code>for k in d</code> or <code>for k, v in d.items()</code>. <code>d.values()</code> gives just the values.`,c:`d = {'a': 1, 'b': 2}\nprint(d.get('z', 0))\nprint('a' in d)\nfor k, v in d.items():\n    print(k, v)\nprint(sum(d.values()))`,y:"what happens with <code>print(d['z'])</code>? Read the error."},
+{t:"Counting and nested data",b:`The counting pattern: <code>counts[x] = counts.get(x, 0) + 1</code>. And real data (like API responses) is lists of dicts, so you loop over the list and read each dict.`,c:`counts = {}\nfor ch in 'banana':\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts['a'], counts['n'])\n\nplayers = [{'name': 'Asha', 'level': 3}, {'name': 'Ravi', 'level': 7}]\nfor p in players:\n    print(p['name'], p['level'])`,y:"count the words in 'to be or not to be'."}],
+[{t:"What is an API?",b:`An <b>API</b> is how programs talk to each other, like ordering at a restaurant: you (the <b>client</b>) send a <b>request</b>, the kitchen (the <b>server</b>) sends back a <b>response</b>. A request has a <b>method</b> (GET, POST...) and a <b>path</b> like <code>/treasures</code>. Here <code>get()</code> and <code>post()</code> are provided and talk to a pretend kingdom server (real code would use the <code>requests</code> library, same idea).`,c:`res = get('/treasures')\nprint(res['status'])\nprint(res['json'])`,y:"change the path to '/players' and run it again."},
+{t:"Status codes",b:`Every response has a <b>status code</b>: <code>200</code> OK, <code>201</code> Created, <code>400</code> you sent something wrong, <code>404</code> not found, <code>500</code> the server broke. Always check the status before trusting the data!`,c:`print(get('/treasures/2')['status'])\nprint(get('/treasures/99')['status'])\nprint(get('/treasures/99')['json'])`,y:"what status do you get for '/dragons'?"},
+{t:"JSON is just dicts and lists",b:`The data inside a response is <b>JSON</b>, which in Python becomes dicts and lists. Read it like any dict: <code>data['name']</code>. A list of items? Loop over it.`,c:`res = get('/players/1')\ndata = res['json']\nprint(data['name'], data['level'])\n\nfor t in get('/treasures')['json']:\n    print(t['name'])`,y:"print the name of every player from '/players'."},
+{t:"GET reads, POST creates",b:`<b>GET</b> fetches data. <b>POST</b> sends new data (as a dict) to create something, and answers <code>201</code> if it worked or <code>400</code> if your data was bad. The error message is in <code>res['json']['error']</code>.`,c:`res = post('/treasures', {'name': 'Pearl', 'value': 300})\nprint(res['status'], res['json'])\n\nbad = post('/treasures', {'value': 5})\nprint(bad['status'], bad['json'])`,y:"what happens if you post to '/dragons'?"}]
+];
+const HT=[
+[["Multiply the two inputs.","return cups * price"],
+["Join text pieces with +.","Join 'Hello, ' + name + '!' and return it."],
+["A function can return two values separated by a comma.","return b, a"],
+["Text can't be added as numbers until you convert it.","float('2') turns text into a number. Convert both inputs, then return their sum."],
+["Every value has a type, and the type has a name.","return type(x).__name__"],
+["divmod(m, 60) gives hours and leftover minutes together.","h, mins = divmod(m, 60). Then build the text: str(h) + ':' + the minutes, with an extra '0' in front when mins is less than 10."]],
+[["% gives the remainder after dividing.","return n % 2 == 0"],
+["Use if / elif / else with three branches.","if n > 0: return 'positive'. elif n is below 0: return 'negative'. else: return 'zero'."],
+["The answer is already a comparison.","return age >= 18"],
+["Check from the highest score downward.","if score >= 90: return 'A'. Then elif score >= 80 for 'B', elif 70 for 'C', and finally else: return 'F'."],
+["Check the 'both' case first, or 15 gets stuck on Fizz.","First if n % 15 == 0 (FizzBuzz), then n % 3 (Fizz), then n % 5 (Buzz), else return n."],
+["Break it into rules and combine them with and / or.","Leap if (y % 4 == 0 and y % 100 != 0) or y % 400 == 0. Return that whole expression."]],
+[["Start total at 0 and add each number inside a loop.","total = 0, then for i in range(1, n + 1): total += i. Return total AFTER the loop."],
+["Loop over each character and check if it is in 'aeiou'.","count = 0. for ch in s: if ch in 'aeiou': count += 1. Then return count."],
+["Build a list and append while counting down.","out = []. for i in range(n, 0, -1): out.append(i). Then return out."],
+["Start the result at 1 and multiply by each number from 1 to n.","result = 1. for i in range(1, n + 1): result *= i. Return result. For 0 the loop never runs, so you get 1."],
+["Add each new character to the FRONT of your result.","result = ''. for ch in s: result = ch + result. Then return result."],
+["Numbers below 2 are not prime. For the rest, try dividing by 2, 3, 4... and see if any divides evenly.","If n is below 2 return False. Then for i in range(2, n): if n % i == 0: return False. After the loop return True."]],
+[["Strings can be indexed like lists. The last character is index -1.","return s[0] + s[-1]"],
+["shout needs two steps: change case, then add text.","return s.upper() + '!'"],
+["Two string methods, one after the other.","return s.strip().lower()"],
+["Split the name into words, take the first letter of each, and make them capitals.","parts = name.split(). Then return parts[0][0].upper() + parts[1][0].upper()."],
+["Compare the lowercase text with itself reversed.","t = s.lower(). Then return t == t[::-1] (or build the reverse with a loop)."],
+["Walk through the text keeping a count of the current run of the same letter.","Loop with an index. When the next letter differs (or you're at the end), add the letter and its count to the result, then reset the count to 1."]],
+[["Index 1 is the second item.","return lst[1]"],
+["Add them all up, then divide by how many there are.","return sum(lst) / len(lst)"],
+["Lists can be joined with +.","return lst + [x]"],
+["Loop, test with n % 2 == 0, append the ones that pass.","out = []. for n in lst: if n % 2 == 0: out.append(n). Return out."],
+["Sorting puts the biggest at the end.","return sorted(lst)[-2]"],
+["Build a new list and only append items you haven't already added.","out = []. for x in lst: if x not in out: out.append(x). Return out."]],
+[["Square brackets with the key name.","return player['level']"],
+["The word 'in' works on dicts.","return k in d"],
+["There is a safe-read method that takes a default.","return d.get(k, 0)"],
+["The values() method lists all the quantities.","return sum(inv.values())"],
+["Loop over the list, keep names where p['level'] >= 5, then sort.","out = []. for p in players: if p['level'] >= 5: out.append(p['name']). Return sorted(out)."],
+["Split into words, count with a dict, then find the biggest count.","counts = {}. for w in text.split(): counts[w] = counts.get(w, 0) + 1. Then loop over counts to find the word with the highest count, and return word + ':' + str(count)."]],
+[["get() returns a dict. The data is under the 'json' key, and a list of treasures is a normal list.","res = get('/treasures'). Then return res['json'][0]['name']."],
+["The status is stored in the response dict under 'status'.","return res['status'] == 200"],
+["Build the path by joining text: '/players/' plus the id as text.","res = get('/players/' + str(pid)). Then return res['json']['name']."],
+["Loop over the list in res['json'] and add up each treasure's 'value'.","total = 0. for t in get('/treasures')['json']: total += t['value']. Then return total."],
+["Check the status before reading the data.","res = get('/treasures/' + str(pid)). If res['status'] == 404: return 'Not found'. Otherwise return res['json']['name']."],
+["Save the response, then branch on its status: 201 or anything else.","res = post('/treasures', data). If res['status'] == 201: return 'Created #' + str(res['json']['id']). Else return 'Error: ' + res['json']['error']."]]
+];
+const MOCK=`_DB={'/treasures':[{'id':1,'name':'Gold Crown','value':500},{'id':2,'name':'Silver Cup','value':120},{'id':3,'name':'Ruby','value':900}],'/players':[{'id':1,'name':'Asha','level':3},{'id':2,'name':'Ravi','level':7}]}
+def get(path):
+    if path in _DB:
+        return {'status':200,'json':_DB[path]}
+    i = path.rfind('/')
+    base = path[:i]
+    tail = path[i+1:]
+    if base in _DB and tail.isdigit():
+        for x in _DB[base]:
+            if x['id'] == int(tail):
+                return {'status':200,'json':x}
+    return {'status':404,'json':{'error':'Not found'}}
+def post(path, data):
+    if path not in _DB:
+        return {'status':404,'json':{'error':'Not found'}}
+    if 'name' not in data:
+        return {'status':400,'json':{'error':'name required'}}
+    d = dict(data)
+    d['id'] = len(_DB[path]) + 1
+    return {'status':201,'json':d}
+`;
+const D={easy:10,med:20,hard:40},R=["Newbie","Apprentice","Hacker","Wizard","Legend"],$=s=>document.querySelector(s);
+let st={done:{}},cur=null,pi=0,codes={};
+try{st=JSON.parse(localStorage.getItem("cq"))||st}catch(e){}
+const save=()=>{try{localStorage.setItem("cq",JSON.stringify(st))}catch(e){}};
+if(!st.v){const m=o=>{const r={};Object.keys(o||{}).forEach(k=>{const[a,b]=k.split("-");r[(+a>=3?+a+3:+a)+(b!=null?"-"+b:"")]=o[k]});return r};st.done=m(st.done);st.learn=m(st.learn);st.v=2;save()}
+const xp=()=>Object.keys(st.done).reduce((a,k)=>a+D[L[k.split("-")[0]].p[k.split("-")[1]].d],0);
+const cnt=i=>L[i].p.filter((_,j)=>st.done[i+"-"+j]).length;
+const open=i=>i==0||cnt(i-1)==6;
+const tot=L.length*6;
+function head(){const x=xp(),r=R[Math.min(4,Math.floor(x/100))];return `<div class="top"><b>🎮 Code Quest</b><span class="xp">${r} · ${x} XP</span></div><div class="bar"><i style="width:${Object.keys(st.done).length/tot*100}%"></i></div>`}
+function map(){cur=null;let h=head()+"<h3>🐍 Python World</h3>";
+L.forEach((v,i)=>{const o=open(i),c=cnt(i);h+=`<div class="card lv ${o?"":"lock"}" ${o?`onclick="go(${i})"`:""}><span class="e">${o?v.e:"🔒"}</span><div><b>Level ${i+1}: ${v.n}</b><br><small>${c==6?"⭐ Cleared!":c+"/6 quests"}</small></div></div>`});
+h+=`<div class="card"><small>🔜 Next worlds: DSA, OOP, Git, APIs. Clear every Python level to unlock them.</small></div>`;$("#app").innerHTML=h}
+function go(i){cur=i;pi=Math.max(0,L[i].p.findIndex((_,j)=>!st.done[i+"-"+j]));(st.learn||{})[i]?view():learn(i,0)}
+let hs={};
+function rh(k){const n=hs[k]||0;if(!n)return;const[a,b]=HT[k.split("-")[0]][k.split("-")[1]];$("#hn").innerHTML=`<pre>💡 Nudge: ${a}</pre>`+(n>1?`<pre>🧭 Approach: ${b}</pre>`:`<small>Still stuck? Tap Hint again for the approach.</small>`)}
+function hint(){const k=cur+"-"+pi;hs[k]=Math.min(2,(hs[k]||0)+1);rh(k)}
+function fin(i){st.learn=st.learn||{};st.learn[i]=1;save();go(i)}
+async function runEx(){const o=$("#lo");let out="";o.innerHTML="Loading Python…";if(!await skReady){o.innerHTML=ERR;return}Sk.configure({output:s=>out+=s,read:rd,__future__:Sk.python3});o.innerHTML="Running…";
+try{await Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody("<stdin>",false,(L[cur].api?MOCK:"")+$("#lx").value,true));o.innerHTML=`<pre>${esc(out)||"(no output, add a print!)"}</pre>`}catch(e){o.innerHTML=`<pre class="no">💥 ${esc(String(e))}</pre>`}}
+function learn(i,n){cur=i;const v=L[i],S=LS[i],s=S[n],last=n==S.length-1;
+let h=head()+`<button class="g" onclick="map()">← Map</button><h3>${v.e} ${v.n}</h3><div class="pips">`;
+S.forEach((_,j)=>h+=`<div class="pip ${j==n?"on":""} ${j<n?"done":""}">${j+1}</div>`);
+h+=`</div><div class="card"><span class="tag">📖 Lesson ${n+1} of ${S.length}</span><h3>${s.t}</h3><p>${s.b}</p><textarea id="lx" spellcheck="false" autocapitalize="off" autocorrect="off" style="height:140px">${esc(s.c)}</textarea><p><button onclick="runEx()">▶ Run it</button></p><div id="lo"></div><p><b>🎯 Your turn:</b> ${s.y}</p><p>${n?`<button class="g" onclick="learn(${i},${n-1})">← Back</button> `:""}<button onclick="${last?`fin(${i})`:`learn(${i},${n+1})`}">${last?"Start quests ⚔️":"Next →"}</button></p></div>`;
+$("#app").innerHTML=h;const ed=$("#lx");ed.onkeydown=e=>{if(e.key=="Tab"){e.preventDefault();ed.setRangeText("    ",ed.selectionStart,ed.selectionEnd,"end")}}}
+function view(){const v=L[cur],p=v.p[pi],k=cur+"-"+pi;if(codes[k]==null)codes[k]=p.s;
+const lab={easy:"Easy",med:"Medium",hard:"Hard"};
+let h=head()+`<button class="g" onclick="map()">← Map</button> <button class="g" onclick="learn(cur,0)">📖 Review lesson</button><h3>${v.e} ${v.n}</h3><div class="pips">`;
+v.p.forEach((q,j)=>h+=`<div class="pip ${j==pi?"on":""} ${st.done[cur+"-"+j]?"done":""}" onclick="pi=${j};view()">${q.d[0].toUpperCase()}${j<3?j+1:j-2}</div>`);
+h+=`</div><div class="card"><span class="tag">${lab[p.d]} · +${D[p.d]} XP ${st.done[k]?"✅":""}</span><p>${p.q}</p><textarea id="ed" spellcheck="false" autocapitalize="off" autocorrect="off">${codes[k].replace(/&/g,"&amp;").replace(/</g,"&lt;")}</textarea><p><button onclick="run()">▶ Run tests</button> <button class="g" onclick="hint()">💡 Hint</button></p><div id="hn"></div><div id="out"></div></div>`;
+$("#app").innerHTML=h;rh(k);const ed=$("#ed");ed.oninput=()=>codes[k]=ed.value;
+ed.onkeydown=e=>{if(e.key=="Tab"){e.preventDefault();const s=ed.selectionStart;ed.setRangeText("    ",s,ed.selectionEnd,"end");codes[k]=ed.value}}}
+function rd(x){if(Sk.builtinFiles===undefined||Sk.builtinFiles.files[x]===undefined)throw"File not found: "+x;return Sk.builtinFiles.files[x]}
+async function run(){const p=L[cur].p[pi],k=cur+"-"+pi,o=$("#out");codes[k]=$("#ed").value;o.innerHTML="Loading Python…";if(!await skReady){o.innerHTML=ERR;return}
+let code=(L[cur].api?MOCK:"")+codes[k]+"\n";p.t.forEach(t=>{code+=`try:\n    print("@@", repr(${t[0]}))\nexcept Exception as e:\n    print("@@ERR", e)\n`});
+let out="";Sk.configure({output:s=>out+=s,read:rd,__future__:Sk.python3});o.innerHTML="Running…";
+try{await Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody("<stdin>",false,code,true))}catch(e){o.innerHTML=`<pre class="no">💥 ${String(e).replace(/</g,"&lt;")}</pre>`;return}
+const ls=out.split("\n"),res=ls.filter(l=>l.startsWith("@@")),pr=ls.filter(l=>l&&!l.startsWith("@@"));
+let h="",pass=0;p.t.forEach((t,i)=>{const g=(res[i]||"").replace(/^@@(ERR)? ?/,""),ok=g==t[1]&&!(res[i]||"").startsWith("@@ERR");if(ok)pass++;
+h+=`<div class="${ok?"ok":"no"}">${ok?"✅":"❌"} <code>${t[0].replace(/</g,"&lt;")}</code>${ok?"":` expected <code>${t[1]}</code>, got <code>${g.replace(/</g,"&lt;")||"nothing"}</code>`}</div>`});
+if(pr.length)h+=`<pre>${pr.join("\n").replace(/</g,"&lt;")}</pre>`;
+if(pass==p.t.length){if(!st.done[k]){st.done[k]=1;save();h+=`<p class="ok"><b>🎉 Quest cleared! +${D[p.d]} XP</b></p>`}else h+=`<p class="ok"><b>🎉 Passed again!</b></p>`;
+const nx=L[cur].p.findIndex((_,j)=>!st.done[cur+"-"+j]);
+h+=nx>=0?`<button onclick="pi=${nx};view()">Next quest →</button>`:`<p><b>🏆 Level cleared!</b></p><button onclick="map()">Back to map</button>`}
+else h+=`<p>${pass}/${p.t.length} tests passed. You've got this, tweak and run again!</p>`;o.innerHTML=h}
+map();
+</script></body></html>
